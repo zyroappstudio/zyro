@@ -65,65 +65,54 @@ class _HeroSectionState extends State<HeroSection>
       child: const TechOrbit(),
     );
 
-    return Container(
-      width: double.infinity,
-      constraints: BoxConstraints(
-        minHeight: wide ? math.max(size.height, 720) : 0,
-      ),
-      decoration: const BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment(0.7, -0.3),
-          radius: 1.2,
-          colors: [Color(0xFF1B1707), AppColors.obsidian],
+    return ColoredBox(
+      color: AppColors.obsidian,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: wide ? math.max(size.height, 720) : 0,
+          minWidth: double.infinity,
         ),
-      ),
-      child: Stack(
-        children: [
-          const Positioned.fill(
-            child: IgnorePointer(child: CustomPaint(painter: _GridPainter())),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            pad,
+            wide ? 120 : 108,
+            pad,
+            wide ? 72 : 48,
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              pad,
-              wide ? 120 : 108,
-              pad,
-              wide ? 72 : 48,
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: Responsive.contentMax,
-                ),
-                child: FadeTransition(
-                  opacity: _fade,
-                  child: wide
-                      ? Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(flex: 11, child: text),
-                            const SizedBox(width: 24),
-                            Expanded(
-                              flex: 9,
-                              child: Align(
-                                alignment: Alignment.centerRight,
-                                child: illustration,
-                              ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: Responsive.contentMax,
+              ),
+              child: FadeTransition(
+                opacity: _fade,
+                child: wide
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(flex: 11, child: text),
+                          const SizedBox(width: 24),
+                          Expanded(
+                            flex: 9,
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: illustration,
                             ),
-                          ],
-                        )
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            text,
-                            const SizedBox(height: 40),
-                            Center(child: illustration),
-                          ],
-                        ),
-                ),
+                          ),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          text,
+                          const SizedBox(height: 40),
+                          Center(child: illustration),
+                        ],
+                      ),
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -244,23 +233,3 @@ class _HeroText extends StatelessWidget {
   }
 }
 
-class _GridPainter extends CustomPainter {
-  const _GridPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.alabaster.withValues(alpha: 0.035)
-      ..strokeWidth = 1;
-    const gap = 64.0;
-    for (var x = 0.0; x < size.width; x += gap) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-    for (var y = 0.0; y < size.height; y += gap) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _GridPainter oldDelegate) => false;
-}
