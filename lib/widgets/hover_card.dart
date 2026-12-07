@@ -12,6 +12,7 @@ class HoverCard extends StatefulWidget {
     this.semanticLabel,
     this.padding = const EdgeInsets.all(28),
     this.radius = 20,
+    this.light = false,
   });
 
   final Widget child;
@@ -19,6 +20,9 @@ class HoverCard extends StatefulWidget {
   final String? semanticLabel;
   final EdgeInsetsGeometry padding;
   final double radius;
+
+  /// Light surface for paper/white sections.
+  final bool light;
 
   @override
   State<HoverCard> createState() => _HoverCardState();
@@ -47,26 +51,40 @@ class _HoverCardState extends State<HoverCard> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              AppColors.surfaceHigh,
-              _active
-                  ? Color.alphaBlend(
-                      AppColors.yellow.withValues(alpha: 0.07),
-                      AppColors.surface,
-                    )
-                  : AppColors.charcoal,
-            ],
+            colors: widget.light
+                ? [
+                    Colors.white,
+                    _active
+                        ? Color.alphaBlend(
+                            AppColors.yellow.withValues(alpha: 0.12),
+                            const Color(0xFFF3F1EC),
+                          )
+                        : const Color(0xFFF3F1EC),
+                  ]
+                : [
+                    AppColors.surfaceHigh,
+                    _active
+                        ? Color.alphaBlend(
+                            AppColors.yellow.withValues(alpha: 0.07),
+                            AppColors.surface,
+                          )
+                        : AppColors.charcoal,
+                  ],
           ),
           border: Border.all(
             color: _active
                 ? AppColors.yellow.withValues(alpha: 0.7)
+                : widget.light
+                ? AppColors.obsidian.withValues(alpha: 0.1)
                 : AppColors.line,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.yellow.withValues(alpha: _active ? 0.14 : 0),
-              blurRadius: 36,
-              offset: const Offset(0, 18),
+              color: widget.light
+                  ? Colors.black.withValues(alpha: _active ? 0.1 : 0.05)
+                  : AppColors.yellow.withValues(alpha: _active ? 0.14 : 0),
+              blurRadius: widget.light ? 24 : 36,
+              offset: Offset(0, widget.light ? 12 : 18),
             ),
           ],
         ),

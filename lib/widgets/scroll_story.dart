@@ -103,7 +103,7 @@ class _StoryView extends StatelessWidget {
     final scene = math.min(2, s.floor());
 
     return ColoredBox(
-      color: AppColors.obsidian,
+      color: AppColors.paper,
       child: Stack(
         children: [
           Positioned.fill(
@@ -183,7 +183,7 @@ class _StoryView extends StatelessWidget {
                       children: [
                         Positioned.fill(
                           child: ColoredBox(
-                            color: AppColors.alabaster.withValues(alpha: 0.14),
+                            color: AppColors.obsidian.withValues(alpha: 0.1),
                           ),
                         ),
                         Positioned.fill(
@@ -214,7 +214,7 @@ class _StoryView extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     letterSpacing: 3,
-                    color: AppColors.titanium,
+                    color: AppColors.inkMuted,
                   ),
                 ),
               ),
@@ -270,7 +270,7 @@ class _StoryText extends StatelessWidget {
                             fontSize: 12,
                             letterSpacing: 3,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.yellow,
+                            color: AppColors.obsidian,
                           ),
                         ),
                         const SizedBox(height: 18),
@@ -280,7 +280,7 @@ class _StoryText extends StatelessWidget {
                             fontSize: wide ? 54 : 40,
                             fontWeight: FontWeight.w800,
                             height: 1.02,
-                            color: AppColors.alabaster,
+                            color: AppColors.obsidian,
                           ),
                         ),
                         const SizedBox(height: 18),
@@ -291,7 +291,7 @@ class _StoryText extends StatelessWidget {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 15,
                             height: 1.65,
-                            color: AppColors.titanium,
+                            color: AppColors.inkMuted,
                           ),
                         ),
                       ],
@@ -805,13 +805,13 @@ class _BackdropPainter extends CustomPainter {
       size.height * 0.5,
     );
     final shader = RadialGradient(
-      colors: [glow.withValues(alpha: 0.3), Colors.transparent],
+      colors: [glow.withValues(alpha: 0.18), Colors.transparent],
     ).createShader(Rect.fromCircle(center: center, radius: size.shortestSide));
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
 
     // Grid that drifts with scroll — gives the "camera moving" feeling.
     final line = Paint()
-      ..color = AppColors.alabaster.withValues(alpha: 0.045)
+      ..color = AppColors.obsidian.withValues(alpha: 0.05)
       ..strokeWidth = 1;
     const gap = 56.0;
     final shift = (p * size.height * 2.4) % gap;

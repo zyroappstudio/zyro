@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import '../widgets/about_section.dart';
 import '../widgets/contact_section.dart';
 import '../widgets/hero_section.dart';
+import '../widgets/origin_systems_section.dart';
 import '../widgets/projects_section.dart';
 import '../widgets/scroll_story.dart';
 import '../widgets/services_section.dart';
@@ -117,6 +118,14 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     child: HeroSection(
                       onPrimaryCta: _enquire,
                       onSecondaryCta: () => _scrollTo('work'),
+                    ),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: KeyedSubtree(
+                    key: _keys['systems'],
+                    child: OriginSystemsSection(
+                      onWorkInfo: () => _scrollTo('work'),
                     ),
                   ),
                 ),

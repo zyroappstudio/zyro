@@ -7,6 +7,7 @@ import '../theme/app_colors.dart';
 import 'buttons.dart';
 import 'responsive.dart';
 import 'section_shell.dart';
+import 'split_backdrop.dart';
 import 'viewport_progress.dart';
 
 class ContactSection extends StatefulWidget {
@@ -91,7 +92,8 @@ class ContactSectionState extends State<ContactSection> {
     final form = _buildFormCard();
 
     return SectionShell(
-      background: AppColors.charcoal,
+      light: true,
+      split: SplitBackdropStyle.vertical,
       child: wide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -244,6 +246,7 @@ class _ContactIntro extends StatelessWidget {
           intro:
               'Tell us what you have in mind. Share a few details and we '
               'will get back to you with the next steps.',
+          light: true,
         ),
         const SizedBox(height: 36),
         Reveal(
@@ -264,15 +267,16 @@ class _ContactIntro extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.yellow.withValues(alpha: 0.6),
+                            color: AppColors.obsidian.withValues(alpha: 0.35),
                           ),
+                          color: AppColors.yellow.withValues(alpha: 0.2),
                         ),
                         child: Text(
                           '${i + 1}',
                           style: GoogleFonts.syne(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.yellow,
+                            color: AppColors.obsidian,
                           ),
                         ),
                       ),
@@ -284,7 +288,7 @@ class _ContactIntro extends StatelessWidget {
                             StudioContent.processSteps[i],
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 15,
-                              color: AppColors.alabaster,
+                              color: AppColors.obsidian,
                             ),
                           ),
                         ),
@@ -329,7 +333,7 @@ class _InfoRow extends StatelessWidget {
               text,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
-                color: AppColors.titanium,
+                color: AppColors.inkMuted,
               ),
             ),
           ),

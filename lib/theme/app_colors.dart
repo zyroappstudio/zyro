@@ -11,6 +11,10 @@ abstract final class AppColors {
   // White
   static const white = Color(0xFFFFFFFF);
   static const alabaster = Color(0xFFF7F7F5);
+  /// Soft paper used for alternating light screens.
+  static const paper = Color(0xFFF7F6F2);
+  /// Body text on light/paper screens.
+  static const inkMuted = Color(0xFF5C5C5C);
 
   // Yellow
   static const yellow = Color(0xFFFFD60A);

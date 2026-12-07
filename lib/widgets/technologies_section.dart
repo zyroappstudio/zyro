@@ -14,7 +14,6 @@ class TechnologiesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SectionShell(
-      background: AppColors.charcoal,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

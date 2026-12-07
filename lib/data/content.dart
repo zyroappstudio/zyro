@@ -101,12 +101,16 @@ abstract final class StudioContent {
 
   static const location = 'Tamil Nadu, India';
 
-  /// Where enquiries are delivered. Set at build time, for example:
+  /// Where enquiries are delivered. Override at build time if needed:
   /// `flutter build web --dart-define=CONTACT_EMAIL=hello@yourdomain.com`
-  static const contactEmail = String.fromEnvironment('CONTACT_EMAIL');
+  static const contactEmail = String.fromEnvironment(
+    'CONTACT_EMAIL',
+    defaultValue: 'zyroappstudio@gmail.com',
+  );
 
   static const nav = <NavItem>[
     NavItem('Home', 'home'),
+    NavItem('Systems', 'systems'),
     NavItem('Services', 'services'),
     NavItem('Work', 'work'),
     NavItem('About', 'about'),

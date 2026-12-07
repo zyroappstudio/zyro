@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import 'hover_card.dart';
 import 'responsive.dart';
 import 'section_shell.dart';
+import 'split_backdrop.dart';
 import 'viewport_progress.dart';
 
 class AboutSection extends StatelessWidget {
@@ -21,6 +22,7 @@ class AboutSection extends StatelessWidget {
         const SectionHeading(
           eyebrow: 'About',
           title: 'A digital development studio focused on quality.',
+          light: true,
         ),
         const SizedBox(height: 24),
         Reveal(
@@ -56,7 +58,7 @@ class AboutSection extends StatelessWidget {
                       'clients in India and abroad',
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 13.5,
-                        color: AppColors.alabaster,
+                        color: AppColors.obsidian,
                       ),
                     ),
                   ),
@@ -82,6 +84,9 @@ class AboutSection extends StatelessWidget {
     );
 
     return SectionShell(
+      light: true,
+      // Left paper / right black so the story stays on white and cards on black.
+      split: SplitBackdropStyle.vertical,
       child: wide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,7 +108,7 @@ class AboutSection extends StatelessWidget {
     style: GoogleFonts.plusJakartaSans(
       fontSize: 16,
       height: 1.75,
-      color: AppColors.titanium,
+      color: AppColors.inkMuted,
     ),
   );
 }
