@@ -161,7 +161,7 @@ class _SplitPainter extends CustomPainter {
       old.style != style || old.flip != flip || old.edgeAccent != edgeAccent;
 }
 
-/// Renders [child] twice, clipped to each half of a split, with ink colors
+/// Renders [builder] twice, clipped to each half of a split, with ink colors
 /// that stay readable on paper and black.
 class DualTone extends StatelessWidget {
   const DualTone({

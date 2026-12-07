@@ -156,11 +156,7 @@ class _WideStage extends StatelessWidget {
                         color: ink,
                       ),
                     ),
-                    Positioned(
-                      left: titleSize * 0.02,
-                      top: titleSize * 0.38,
-                      child: const _FocusDot(),
-                    ),
+                   
                   ],
                 ),
               ),
@@ -261,7 +257,7 @@ class _CompactStage extends StatelessWidget {
                         color: ink,
                       ),
                     ),
-                    const Positioned(left: 4, top: 28, child: _FocusDot()),
+              
                   ],
                 ),
               ),
@@ -329,38 +325,38 @@ class _CompactStage extends StatelessWidget {
   }
 }
 
-class _FocusDot extends StatelessWidget {
-  const _FocusDot();
+// class _FocusDot extends StatelessWidget {
+//   const _FocusDot();
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 28,
-      height: 28,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.yellow, width: 2),
-            ),
-          ),
-          Container(
-            width: 8,
-            height: 8,
-            decoration: const BoxDecoration(
-              color: AppColors.blue,
-              shape: BoxShape.circle,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return SizedBox(
+//       width: 28,
+//       height: 28,
+//       child: Stack(
+//         alignment: Alignment.center,
+//         children: [
+//           Container(
+//             width: 28,
+//             height: 28,
+//             decoration: BoxDecoration(
+//               shape: BoxShape.circle,
+//               border: Border.all(color: AppColors.yellow, width: 2),
+//             ),
+//           ),
+//           Container(
+//             width: 8,
+//             height: 8,
+//             decoration: const BoxDecoration(
+//               color: AppColors.blue,
+//               shape: BoxShape.circle,
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
 class _CapabilityCard extends StatefulWidget {
   const _CapabilityCard({
